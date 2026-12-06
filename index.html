@@ -811,7 +811,7 @@ document.getElementById("smorgasbord-form").addEventListener("submit", async fun
   const statusPill = document.getElementById("delivery-status");
   const submitBtn = document.getElementById("submit-btn");
 
-  if (FORMSPREE_ENDPOINT && FORMSPREE_ENDPOINT !== "YOUR_FORMSPREE_URL_HERE") {
+  if (FORMSPREE_ENDPOINT && FORMSPREE_ENDPOINT !== "https://formspree.io/f/mnpvqzwo") {
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending Copy...";
     try {
