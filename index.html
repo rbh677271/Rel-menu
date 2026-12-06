@@ -833,13 +833,13 @@ document.getElementById("smorgasbord-form").addEventListener("submit", async fun
           "Accept": "application/json",
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-          name: guestName,
-          overall_alignment: `${overallPct}%`,
-          category_scores: categoryScores.map(c => `${c.title}: ${c.pct}%`).join(" | "),
-          guest_notes: guestNotes || "(None)",
-          summary_report: latestPlainTextReport,
-          full_breakdown: submissionLines.join("\n")
+                body: JSON.stringify({
+          "1_Name": guestName,
+          "2_Overall_Alignment": `${overallPct}%`,
+          "3_Category_Scores": categoryScores.map(c => `${c.title}: ${c.pct}%`).join(" | "),
+          "4_Guest_Notes": guestNotes || "(None)",
+          "5_Quick_Summary": latestPlainTextReport,
+          "6_Full_Item_Breakdown": submissionLines.join("\n")
         })
       });
       if (resp.ok) {
