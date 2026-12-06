@@ -403,6 +403,11 @@
   .secondary-btn:hover {
     background: #f1f5f9;
   }
+  .host-pill.hidden { display: none; }
+.toggle-bar { display: flex; align-items: center; justify-content: space-between; background: #f3f4f6; padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; border: 1px solid #e5e7eb; }
+.toggle-bar label { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.92rem; color: #374151; cursor: pointer; margin: 0; }
+.toggle-bar input[type="checkbox"] { width: 18px; height: 18px; accent-color: #6366f1; cursor: pointer; }
+  
 </style>
 </head>
 <body>
@@ -428,7 +433,14 @@
       <div class="error-msg" id="name-error">Please enter your name before generating the compatibility report.</div>
     </div>
   </div>
-
+<div class="toggle-bar">
+  <label for="toggle-host">
+    <input type="checkbox" id="toggle-host" onchange="toggleHostPrefs(this.checked)">
+    Show my preferences while filling out
+  </label>
+  <span style="font-size:0.8rem;color:#6b7280;">Hidden by default</span>
+</div>
+  
   <form id="smorgasbord-form" novalidate>
     <div id="categories-container"></div>
 
@@ -475,7 +487,7 @@
 
 <script>
 // Paste your Formspree Form Endpoint URL between the quotes below:
-const FORMSPREE_ENDPOINT = "YOUR_FORMSPREE_URL_HERE";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mnpvqzwo";
 
 const LABELS = {
   Y: "Y - Yes",
@@ -606,7 +618,7 @@ function renderForm() {
       controls.className = "controls-grid";
 
       const hostPill = document.createElement("div");
-      hostPill.className = "host-pill";
+      hostPill.className = "host-pill hidden";
       hostPill.innerHTML = `<span>My choice:</span> <span class="badge badge-${item.host}">${LABELS[item.host]}</span>`;
 
       const select = document.createElement("select");
@@ -811,7 +823,7 @@ document.getElementById("smorgasbord-form").addEventListener("submit", async fun
   const statusPill = document.getElementById("delivery-status");
   const submitBtn = document.getElementById("submit-btn");
 
-  if (FORMSPREE_ENDPOINT && FORMSPREE_ENDPOINT !== "https://formspree.io/f/mnpvqzwo") {
+  if (FORMSPREE_ENDPOINT && FORMSPREE_ENDPOINT !== "YOUR_FORMSPREE_URL_HERE") {
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending Copy...";
     try {
@@ -861,6 +873,12 @@ document.getElementById("edit-btn").addEventListener("click", function() {
 });
 
 renderForm();
+  function toggleHostPrefs(show) {
+  document.querySelectorAll('.host-pill').forEach(pill => {
+    pill.classList.toggle('hidden', !show);
+  });
+  }
+  
 </script>
 </body>
 </html>
