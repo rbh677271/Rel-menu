@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Relationship Menu / Smorgasbord Comparison Form</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --y-bg: #dcfce7;
+    --y-text: #166534;
+    --m-bg: #fef3c7;
+    --m-text: #92400e;
+    --l-bg: #e0e7ff;
+    --l-text: #3730a3;
+    --n-bg: #fee2e2;
+    --n-text: #991b1b;
+    --cat1: #0d9488;
+    --cat2: #7c3aed;
+    --cat3: #e11d48;
+    --cat4: #2563eb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 16px;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto 48px auto;
+  }
+  .header-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.65rem;
+    color: #0f172a;
+  }
+  .subtitle {
+    margin: 0 0 18px 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #f8fafc;
+  }
+  .badge {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-Y { background: var(--y-bg); color: var(--y-text); }
+  .badge-M { background: var(--m-bg); color: var(--m-text); }
+  .badge-L { background: var(--l-bg); color: var(--l-text); }
+  .badge-N { background: var(--n-bg); color: var(--n-text); }
+
+  .name-box {
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .name-box label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: #1e1b4b;
+  }
+  .required-star {
+    color: #dc2626;
+  }
+  input[type="text"], textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.96rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+  input[type="text"]:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  }
+  .error-msg {
+    color: #dc2626;
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-top: 6px;
+    display: none;
+  }
+
+  .category-card {
+    background: var(--card);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .category-header {
+    padding: 14px 20px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .cat-1 { background: var(--cat1); }
+  .cat-2 { background: var(--cat2); }
+  .cat-3 { background: var(--cat3); }
+  .cat-4 { background: var(--cat4); }
+
+  .item-row {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .item-row:last-child {
+    border-bottom: none;
+  }
+  .item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .item-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .item-title {
+    font-weight: 600;
+    font-size: 0.98rem;
+  }
+  .info-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid #94a3b8;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .info-btn:hover, .info-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .info-drawer {
+    display: none;
+    background: #f1f5f9;
+    border-left: 3px solid var(--primary);
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: #334155;
+    margin-bottom: 10px;
+  }
+  .info-drawer.open {
+    display: block;
+  }
+  .controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 12px;
+    align-items: center;
+  }
+  @media (max-width: 600px) {
+    .controls-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .host-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    background: #f8fafc;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .notes-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+  .host-note-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+  }
+  .submit-btn {
+    width: 100%;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 20px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    transition: background 0.15s ease;
+  }
+  .submit-btn:hover {
+    background: var(--primary-hover);
+  }
+  .submit-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  /* Report Styling */
+  #report-section {
+    display: none;
+    margin-top: 28px;
+  }
+  .report-card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    border: 1px solid var(--border);
+  }
+  .report-banner {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .report-banner h2 {
+    margin: 0 0 6px 0;
+    font-size: 1.45rem;
+  }
+  .overall-score {
+    font-size: 2.7rem;
+    font-weight: 800;
+    margin: 6px 0;
+    letter-spacing: -0.02em;
+  }
+  .status-pill {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.18);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    margin-top: 6px;
+  }
+  .cat-bars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .cat-bar-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    background: #f8fafc;
+  }
+  .cat-bar-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.5s ease;
+  }
+  .summary-counts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .count-box {
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .count-num {
+    font-size: 1.45rem;
+    font-weight: 800;
+  }
+  .count-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .group-block {
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .group-header {
+    padding: 11px 16px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    background: #f1f5f9;
+    border-bottom: 1px solid var(--border);
+  }
+  .group-list {
+    list-style: none;
+    margin: 0;
+    padding: 12px 16px;
+  }
+  .group-list li {
+    padding: 7px 0;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 0.92rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .group-list li:last-child {
+    border-bottom: none;
+  }
+  .action-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .secondary-btn {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+  .secondary-btn:hover {
+    background: #f1f5f9;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header-card">
+    <h1>Relationship Menu / Smorgasbord</h1>
+    <p class="subtitle">
+      This menu shows what I am currently open to in new connections alongside a space for you to mark yours.
+      Click any <strong>i</strong> button for examples and context. Nothing here is a rigid contract, and we can revisit any item anytime.
+    </p>
+
+    <div class="legend-grid">
+      <div class="legend-item"><span class="badge badge-Y">Y - Yes</span> Actively interested in this</div>
+      <div class="legend-item"><span class="badge badge-M">M - Maybe / Let's talk</span> Open depending on chemistry & pacing</div>
+      <div class="legend-item"><span class="badge badge-L">L - Not right now / Later</span> Off the table now, open to revisit</div>
+      <div class="legend-item"><span class="badge badge-N">N - No / Off the table</span> Hard boundary for me right now</div>
+    </div>
+
+    <div class="name-box">
+      <label for="guest-name">Your Name <span class="required-star">* (Required)</span></label>
+      <input type="text" id="guest-name" placeholder="Enter your name or nickname..." required />
+      <div class="error-msg" id="name-error">Please enter your name before generating the compatibility report.</div>
+    </div>
+  </div>
+
+  <form id="smorgasbord-form" novalidate>
+    <div id="categories-container"></div>
+
+    <div class="notes-card">
+      <div class="host-note-box">
+        <strong>My Note to You:</strong><br />
+        I value honest, upfront communication and low-pressure connection. I don't need constant all-day texting, just a quick daily touchpoint so I know we're connected, plus a quick heads-up if life gets busy.
+      </div>
+
+      <label for="guest-notes" style="display:block; font-weight:700; margin-bottom:6px;">
+        Your Notes or Anything Else You'd Like to Share (Optional)
+      </label>
+      <textarea id="guest-notes" rows="3" placeholder="Add any context, preferences, pacing notes, or questions here..."></textarea>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submit-btn">
+      Generate Compatibility Report &amp; Send Copy
+    </button>
+  </form>
+
+  <div id="report-section">
+    <div class="report-card">
+      <div class="report-banner">
+        <h2 id="report-title">Compatibility Report</h2>
+        <div class="overall-score" id="overall-score-display">0%</div>
+        <div>Overall Alignment Score</div>
+        <div class="status-pill" id="delivery-status">Report Generated</div>
+      </div>
+
+      <div class="summary-counts" id="summary-counts"></div>
+
+      <h3 style="margin:0 0 12px 0; font-size:1.05rem;">Category Alignment Breakdown</h3>
+      <div class="cat-bars" id="category-bars"></div>
+
+      <div id="grouped-results"></div>
+
+      <div class="action-row">
+        <button type="button" class="secondary-btn" id="copy-btn">Copy Text Summary to Share</button>
+        <button type="button" class="secondary-btn" id="edit-btn">Back to Edit Answers</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Paste your Formspree Form Endpoint URL between the quotes below:
+const FORMSPREE_ENDPOINT = "YOUR_FORMSPREE_URL_HERE";
+
+const LABELS = {
+  Y: "Y - Yes",
+  M: "M - Maybe / Let's talk",
+  L: "L - Not right now / Maybe later",
+  N: "N - No / Off the table"
+};
+
+const DATA = [
+  {
+    id: "cat1",
+    title: "Category 1: Communication & Capacity",
+    colorClass: "cat-1",
+    barColor: "#0d9488",
+    items: [
+      { id: "c1_1", label: "Brief daily check-in text", host: "Y", info: "A quick, low-pressure daily touchpoint (like 'good morning' or 'hope your day goes well') rather than texting all day." },
+      { id: "c1_2", label: "Longer text conversations throughout the day", host: "M", info: "Back-and-forth chatting or deeper text threads during the day when energy and schedules allow." },
+      { id: "c1_3", label: "Phone calls or voice notes (texting preferred)", host: "M", info: "Audio messages or phone calls. Texting is preferred, though open to calls or voice notes occasionally." },
+      { id: "c1_4", label: "Giving a heads-up if texting frequency will drop, plus when we'll check in next", host: "Y", info: "Letting each other know ahead of time if life or energy gets busy so silence isn't left ambiguous." },
+      { id: "c1_5", label: "Clear, direct communication about needs, feelings, and capacity", host: "Y", info: "Stating what you need, feel, or have energy for plainly without expecting mind-reading." },
+      { id: "c1_6", label: "Periodic check-ins on where we stand", host: "Y", info: "Low-pressure conversations every few months to revisit this menu and see how the connection feels." },
+      { id: "c1_7", label: "Parallel play (hanging out in the same space doing our own thing)", host: "Y", info: "Being in the same room doing separate quiet activities (reading, gaming, scrolling) with zero pressure to entertain each other." },
+      { id: "c1_8", label: "Planned hangouts with clear start and end times", host: "Y", info: "Scheduling dates in advance with a rough timeframe so both people can manage energy and transitions." },
+      { id: "c1_9", label: "Spontaneous or last-minute hangouts", host: "M", info: "Day-of invitations or impromptu get-togethers depending on current social and sensory battery." },
+      { id: "c1_10", label: "Taking turns planning dates and initiating hangouts", host: "Y", info: "Sharing the initiative to reach out and suggest plans rather than one person doing all the organizing." },
+      { id: "c1_11", label: "Respecting solo sensory and social decompression time", host: "Y", info: "Protecting guilt-free alone time to recharge without taking space personally." }
+    ]
+  },
+  {
+    id: "cat2",
+    title: "Category 2: Emotional & Relational Connection",
+    colorClass: "cat-2",
+    barColor: "#7c3aed",
+    items: [
+      { id: "c2_1", label: "Deep friendship and unmasked connection", host: "Y", info: "Showing up authentically without having to perform social scripts or hide neurodivergent traits." },
+      { id: "c2_2", label: "Emotional vulnerability and mutual support", host: "Y", info: "Sharing life ups and downs, offering empathy, and being emotionally present for one another." },
+      { id: "c2_3", label: "Intellectual deep-dives and sharing special interests", host: "Y", info: "Info-dumping, exploring niche topics, and geeking out together over favorite subjects." },
+      { id: "c2_4", label: "Shared hobbies, creative projects, and collaborative activities", host: "Y", info: "Doing activities together such as cooking, gaming, art, music, or shared projects." },
+      { id: "c2_5", label: "Blurring the lines between friendship and intimacy", host: "Y", info: "Letting affection, deep care, and physical or emotional closeness flow naturally without rigid boxes." },
+      { id: "c2_6", label: "Romantic feelings and romance", host: "M", info: "Romantic attraction, dating energy, or intentional romantic gestures as chemistry develops." },
+      { id: "c2_7", label: "Traditional relationship labels (e.g., partner, girlfriend/boyfriend/joyfriend)", host: "L", info: "Using standard titles rather than keeping things custom or undefined right now." },
+      { id: "c2_8", label: "Connecting on social media / comfortable online presence", host: "Y", info: "Following each other online, sharing memes, or having a normal digital friendship presence." },
+      { id: "c2_9", label: "Being openly affectionate or seen together in public", host: "Y", info: "Holding hands, showing affection, or hanging out in public without acting like a secret." },
+      { id: "c2_10", label: "Meeting each other's friends or community", host: "M", info: "Overlapping social circles or attending group hangouts once the connection feels established." },
+      { id: "c2_11", label: "Meeting family or coworkers", host: "L", info: "Integrating into extended family gatherings or workplace events (not a priority right now)." }
+    ]
+  },
+  {
+    id: "cat3",
+    title: "Category 3: Physical & Sexual Intimacy",
+    colorClass: "cat-3",
+    barColor: "#e11d48",
+    items: [
+      { id: "c3_1", label: "Platonic physical affection (hugs, cuddling, hand-holding)", host: "Y", info: "Hugs, cuddling on the couch, leaning against each other, or non-sexual touch." },
+      { id: "c3_2", label: "Kissing and sensual touch", host: "Y", info: "Making out, sensual massage, or affectionate physical intimacy." },
+      { id: "c3_3", label: "Sexual intimacy", host: "Y", info: "Sexual play or intercourse within mutually agreed comfort and boundaries." },
+      { id: "c3_4", label: "Safer-sex practices and open STI testing transparency", host: "Y", info: "Using barriers as agreed and sharing recent STI test results and risk changes openly." },
+      { id: "c3_5", label: "Kink, BDSM, or dynamic play", host: "M", info: "Exploring power dynamics, sensory play, or negotiated kink scenes." },
+      { id: "c3_6", label: "Sleepovers / spending the night", host: "M", info: "Staying overnight after a hangout, taking sleep needs and sensory comfort into account." },
+      { id: "c3_7", label: "Weekend getaways or vacations together", host: "L", info: "Overnight trips or multi-day travel together once strong compatibility is established." }
+    ]
+  },
+  {
+    id: "cat4",
+    title: "Category 4: Life Entanglement & Structure",
+    colorClass: "cat-4",
+    barColor: "#2563eb",
+    items: [
+      { id: "c4_1", label: "Consensual non-monogamy / autonomy to date or connect with others", host: "Y", info: "Freedom for both people to form romantic, sexual, or intimate connections with others openly." },
+      { id: "c4_2", label: "Basic goodwill / open communication with metamours", host: "Y", info: "Friendly, respectful basic communication with each other's other significant partners if needed." },
+      { id: "c4_3", label: "Spending major holidays together", host: "L", info: "Coordinating birthdays, Christmas, or major holidays together (not right now)." },
+      { id: "c4_4", label: "Caregiving during illness or major life events", host: "L", info: "Practical support during sickness, surgery, or major life emergencies." },
+      { id: "c4_5", label: "Romantic or sexual exclusivity (monogamy)", host: "N", info: "Being exclusive to one partner only (off the table)." },
+      { id: "c4_6", label: "Moving in together / cohabitation", host: "N", info: "Sharing a primary residence or living together (off the table)." },
+      { id: "c4_7", label: "Merging finances or shared bank accounts", host: "N", info: "Combining money, joint accounts, or shared financial obligations (off the table)." },
+      { id: "c4_8", label: "Co-parenting or shared pets", host: "N", info: "Raising children or adopting shared pets together (off the table)." }
+    ]
+  }
+];
+
+function renderForm() {
+  const container = document.getElementById("categories-container");
+  DATA.forEach(cat => {
+    const card = document.createElement("div");
+    card.className = "category-card";
+
+    const header = document.createElement("div");
+    header.className = `category-header ${cat.colorClass}`;
+    header.textContent = cat.title;
+    card.appendChild(header);
+
+    cat.items.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "item-row";
+
+      const top = document.createElement("div");
+      top.className = "item-top";
+
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "item-title-wrap";
+
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "item-title";
+      titleSpan.textContent = item.label;
+
+      const infoBtn = document.createElement("button");
+      infoBtn.type = "button";
+      infoBtn.className = "info-btn";
+      infoBtn.setAttribute("aria-label", "More info about " + item.label);
+      infoBtn.textContent = "i";
+
+      const drawer = document.createElement("div");
+      drawer.className = "info-drawer";
+      drawer.textContent = item.info;
+
+      infoBtn.addEventListener("click", () => {
+        const isOpen = drawer.classList.toggle("open");
+        infoBtn.classList.toggle("active", isOpen);
+      });
+
+      titleWrap.appendChild(titleSpan);
+      titleWrap.appendChild(infoBtn);
+      top.appendChild(titleWrap);
+      row.appendChild(top);
+      row.appendChild(drawer);
+
+      const controls = document.createElement("div");
+      controls.className = "controls-grid";
+
+      const hostPill = document.createElement("div");
+      hostPill.className = "host-pill";
+      hostPill.innerHTML = `<span>My choice:</span> <span class="badge badge-${item.host}">${LABELS[item.host]}</span>`;
+
+      const select = document.createElement("select");
+      select.name = item.id;
+      select.id = item.id;
+
+      const defaultOpt = document.createElement("option");
+      defaultOpt.value = "";
+      defaultOpt.textContent = "-- Select your preference --";
+      select.appendChild(defaultOpt);
+
+      ["Y", "M", "L", "N"].forEach(code => {
+        const opt = document.createElement("option");
+        opt.value = code;
+        opt.textContent = LABELS[code];
+        select.appendChild(opt);
+      });
+
+      controls.appendChild(hostPill);
+      controls.appendChild(select);
+      row.appendChild(controls);
+      card.appendChild(row);
+    });
+
+    container.appendChild(card);
+  });
+}
+
+function pairScore(host, guest) {
+  if (!guest) return 0.5;
+  if (host === guest) return 1.0;
+  const pair = [host, guest].sort().join("");
+  if (pair === "MY" || pair === "LM") return 0.75;
+  if (pair === "LY" || pair === "LN") return 0.5;
+  if (pair === "MN") return 0.25;
+  if (pair === "NY") return 0.0;
+  return 0.5;
+}
+
+let latestPlainTextReport = "";
+
+document.getElementById("smorgasbord-form").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const nameInput = document.getElementById("guest-name");
+  const nameError = document.getElementById("name-error");
+  const guestName = nameInput.value.trim();
+
+  if (!guestName) {
+    nameError.style.display = "block";
+    nameInput.focus();
+    nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  nameError.style.display = "none";
+
+  const guestNotes = document.getElementById("guest-notes").value.trim();
+
+  let totalPoints = 0;
+  let totalItems = 0;
+
+  const groups = {
+    sharedYes: [],
+    sharedNo: [],
+    openExplore: [],
+    futureLater: [],
+    differences: []
+  };
+
+  const categoryScores = [];
+  const submissionLines = [];
+
+  DATA.forEach(cat => {
+    let catPoints = 0;
+    let catCount = 0;
+
+    cat.items.forEach(item => {
+      const val = document.getElementById(item.id).value;
+      const guestChoice = val || "Unanswered";
+      const pts = pairScore(item.host, val);
+
+      catPoints += pts;
+      catCount += 1;
+      totalPoints += pts;
+      totalItems += 1;
+
+      const entry = {
+        label: item.label,
+        host: item.host,
+        guest: val
+      };
+
+      submissionLines.push(`${item.label}: Host=${LABELS[item.host]} | ${guestName}=${val ? LABELS[val] : "Unanswered"}`);
+
+      if (item.host === "Y" && val === "Y") {
+        groups.sharedYes.push(entry);
+      } else if (item.host === "N" && val === "N") {
+        groups.sharedNo.push(entry);
+      } else if ((item.host === "Y" && val === "N") || (item.host === "N" && val === "Y")) {
+        groups.differences.push(entry);
+      } else if (item.host === "L" || val === "L") {
+        groups.futureLater.push(entry);
+      } else {
+        groups.openExplore.push(entry);
+      }
+    });
+
+    categoryScores.push({
+      title: cat.title.replace(/^Category \d+:\s*/, ""),
+      pct: Math.round((catPoints / catCount) * 100),
+      barColor: cat.barColor
+    });
+  });
+
+  const overallPct = Math.round((totalPoints / totalItems) * 100);
+
+  // Render Report UI
+  document.getElementById("report-title").textContent = `Compatibility Report: You & ${guestName}`;
+  document.getElementById("overall-score-display").textContent = `${overallPct}%`;
+
+  const countsEl = document.getElementById("summary-counts");
+  countsEl.innerHTML = `
+    <div class="count-box"><div class="count-num" style="color:#166534;">${groups.sharedYes.length}</div><div class="count-label">Shared "Yes"</div></div>
+    <div class="count-box"><div class="count-num" style="color:#991b1b;">${groups.sharedNo.length}</div><div class="count-label">Shared "No"</div></div>
+    <div class="count-box"><div class="count-num" style="color:#92400e;">${groups.openExplore.length}</div><div class="count-label">Open / Let's Talk</div></div>
+    <div class="count-box"><div class="count-num" style="color:#3730a3;">${groups.futureLater.length}</div><div class="count-label">Maybe Later</div></div>
+    <div class="count-box"><div class="count-num" style="color:#b91c1c;">${groups.differences.length}</div><div class="count-label">Key Differences</div></div>
+  `;
+
+  const barsEl = document.getElementById("category-bars");
+  barsEl.innerHTML = "";
+  categoryScores.forEach(cs => {
+    const div = document.createElement("div");
+    div.className = "cat-bar-card";
+    div.innerHTML = `
+      <div class="cat-bar-top"><span>${cs.title}</span><span>${cs.pct}%</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${cs.pct}%; background:${cs.barColor};"></div></div>
+    `;
+    barsEl.appendChild(div);
+  });
+
+  const groupedEl = document.getElementById("grouped-results");
+  groupedEl.innerHTML = "";
+
+  function renderGroup(title, list) {
+    if (!list.length) return;
+    const block = document.createElement("div");
+    block.className = "group-block";
+    const hdr = document.createElement("div");
+    hdr.className = "group-header";
+    hdr.textContent = `${title} (${list.length})`;
+    block.appendChild(hdr);
+
+    const ul = document.createElement("ul");
+    ul.className = "group-list";
+    list.forEach(entry => {
+      const li = document.createElement("li");
+      const guestBadge = entry.guest
+        ? `<span class="badge badge-${entry.guest}">${guestName}: ${LABELS[entry.guest]}</span>`
+        : `<span class="badge" style="background:#e2e8f0;color:#475569;">${guestName}: Skipped</span>`;
+      li.innerHTML = `
+        <span>${entry.label}</span>
+        <span style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="badge badge-${entry.host}">Me: ${LABELS[entry.host]}</span>
+          ${guestBadge}
+        </span>
+      `;
+      ul.appendChild(li);
+    });
+    block.appendChild(ul);
+    groupedEl.appendChild(block);
+  }
+
+  renderGroup("1. Strong Matches (Both Yes)", groups.sharedYes);
+  renderGroup("2. Shared Boundaries (Both No)", groups.sharedNo);
+  renderGroup("3. Open to Explore & Discuss", groups.openExplore);
+  renderGroup("4. Not Right Now / Maybe Later", groups.futureLater);
+  renderGroup("5. Key Differences to Clarify", groups.differences);
+
+  if (guestNotes) {
+    const noteBlock = document.createElement("div");
+    noteBlock.className = "group-block";
+    noteBlock.innerHTML = `
+      <div class="group-header">${guestName}'s Notes</div>
+      <div style="padding:12px 16px; font-size:0.94rem;">${guestNotes.replace(/</g, "&lt;")}</div>
+    `;
+    groupedEl.appendChild(noteBlock);
+  }
+
+  // Build plain-text summary for copying or Formspree
+  latestPlainTextReport = [
+    `Relationship Smorgasbord Report: You & ${guestName}`,
+    `Overall Alignment: ${overallPct}%`,
+    categoryScores.map(c => `- ${c.title}: ${c.pct}%`).join("\n"),
+    ``,
+    `Shared Yes (${groups.sharedYes.length}): ${groups.sharedYes.map(i => i.label).join("; ") || "None"}`,
+    `Shared No (${groups.sharedNo.length}): ${groups.sharedNo.map(i => i.label).join("; ") || "None"}`,
+    `Key Differences (${groups.differences.length}): ${groups.differences.map(i => `${i.label} (Me: ${i.host}, ${guestName}: ${i.guest || "Skipped"})`).join("; ") || "None"}`,
+    guestNotes ? `\n${guestName}'s Note: ${guestNotes}` : ""
+  ].join("\n");
+
+  const statusPill = document.getElementById("delivery-status");
+  const submitBtn = document.getElementById("submit-btn");
+
+  if (FORMSPREE_ENDPOINT && FORMSPREE_ENDPOINT !== "YOUR_FORMSPREE_URL_HERE") {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending Copy...";
+    try {
+      const resp = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Accept": "application/json",
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name: guestName,
+          overall_alignment: `${overallPct}%`,
+          category_scores: categoryScores.map(c => `${c.title}: ${c.pct}%`).join(" | "),
+          guest_notes: guestNotes || "(None)",
+          summary_report: latestPlainTextReport,
+          full_breakdown: submissionLines.join("\n")
+        })
+      });
+      if (resp.ok) {
+        statusPill.textContent = "Copy Sent to Dashboard!";
+      } else {
+        statusPill.textContent = "Report Ready (Copy & Send Manually)";
+      }
+    } catch (err) {
+      statusPill.textContent = "Report Ready (Copy & Send Manually)";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Generate Compatibility Report & Send Copy";
+    }
+  } else {
+    statusPill.textContent = "Report Ready (Formspree URL not added yet)";
+  }
+
+  document.getElementById("report-section").style.display = "block";
+  document.getElementById("report-section").scrollIntoView({ behavior: "smooth" });
+});
+
+document.getElementById("copy-btn").addEventListener("click", function() {
+  navigator.clipboard.writeText(latestPlainTextReport).then(() => {
+    this.textContent = "Copied to Clipboard!";
+    setTimeout(() => { this.textContent = "Copy Text Summary to Share"; }, 2500);
+  });
+});
+
+document.getElementById("edit-btn").addEventListener("click", function() {
+  document.getElementById("smorgasbord-form").scrollIntoView({ behavior: "smooth" });
+});
+
+renderForm();
+</script>
+</body>
+</html>
